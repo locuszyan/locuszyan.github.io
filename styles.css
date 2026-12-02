@@ -319,3 +319,23 @@ html,body{max-width:100%;overflow-x:clip}
 @media(max-width:900px){.collab-brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.collab-showcase{margin-bottom:28px;padding-bottom:21px}.collab-showcase-heading{align-items:start;flex-direction:column;gap:5px}.collab-disclaimer{max-width:none;text-align:left}.collab-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.collab-brand{min-height:66px;padding:10px 8px}.collab-detail-grid{grid-template-columns:1fr;gap:8px}.collab-detail{padding:14px 15px}}
 @media(prefers-reduced-motion:reduce){.collab-brand{animation:none}}
+
+
+/* Premium night-sky texture: restrained points of light behind site content. */
+body{position:relative;isolation:isolate}
+body::before,body::after{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none}
+body::before{opacity:.24;background-image:radial-gradient(circle at 22px 31px,rgba(220,235,255,.72) 0 1px,transparent 1.6px),radial-gradient(circle at 102px 113px,rgba(118,171,255,.66) 0 .9px,transparent 1.6px),radial-gradient(circle at 191px 74px,rgba(255,226,178,.62) 0 .9px,transparent 1.7px);background-size:245px 255px,365px 345px,510px 480px;animation:starfieldDrift 24s ease-in-out infinite alternate}
+body::after{opacity:.13;background-image:radial-gradient(circle at 76px 52px,rgba(240,247,255,.82) 0 1.3px,transparent 2px),radial-gradient(circle at 205px 193px,rgba(153,196,255,.76) 0 1.1px,transparent 1.9px);background-size:420px 390px,620px 570px;animation:starfieldTwinkle 8s ease-in-out infinite alternate}
+@keyframes starfieldDrift{from{opacity:.13;transform:translateY(0)}to{opacity:.26;transform:translateY(-3px)}}
+@keyframes starfieldTwinkle{from{opacity:.08}to{opacity:.18}}
+.review-section{background-image:radial-gradient(circle at 32px 40px,rgba(202,224,255,.48) 0 .8px,transparent 1.4px),radial-gradient(circle at 173px 156px,rgba(131,180,255,.42) 0 .9px,transparent 1.6px),linear-gradient(180deg,#080e19,#070c16);background-size:270px 250px,390px 360px,auto}
+.review-card{animation:reviewPop .68s var(--ease) both}
+@keyframes reviewPop{0%{opacity:0;transform:translateY(15px) scale(.97)}72%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+
+/* Reveal collaboration and review cards when visitors reach them, in a short stagger. */
+.review-card{animation:none}
+.pop-in-pending{animation:none!important;opacity:0;transform:translate3d(0,18px,0) scale(.965);transition:opacity .48s ease,transform .58s cubic-bezier(.2,.78,.24,1);transition-delay:var(--pop-delay,0ms)}
+.pop-in-pending.is-pop-in-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){.pop-in-pending,.pop-in-pending.is-pop-in-visible{opacity:1;transform:none;transition:none;animation:none}}

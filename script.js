@@ -82,6 +82,23 @@
     button.addEventListener('click', () => ask(button.dataset.question || ''));
   });
 
+  const popCards = document.querySelectorAll('.collab-brand, .collab-detail, .review-card');
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (popCards.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
+    const popObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-pop-in-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -32px 0px' });
+    popCards.forEach((card, index) => {
+      card.style.setProperty('--pop-delay', `${Math.min(index * 75, 450)}ms`);
+      card.classList.add('pop-in-pending');
+      popObserver.observe(card);
+    });
+  }
+
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
