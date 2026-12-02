@@ -82,19 +82,6 @@
     button.addEventListener('click', () => ask(button.dataset.question || ''));
   });
 
-  const collaborationGrid = document.querySelector('.collab-brand-grid');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (collaborationGrid && !reduceMotion && 'IntersectionObserver' in window) {
-    collaborationGrid.classList.add('is-pending');
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        collaborationGrid.classList.add('is-visible');
-        observer.disconnect();
-      }
-    }, { threshold: 0.25 });
-    observer.observe(collaborationGrid);
-  }
-
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
