@@ -14,6 +14,6 @@ These titles are seller-authored entries in the public Fiverr portfolio, not ind
 - A 50–60 second vertical SaaS Meta-ad brief using client-supplied avatar guidelines.
 - A repeat order for two one-hour 4K calm-bedroom/rain sleep-video versions for an unnamed Saudi client.
 - A Pinterest-related visual-editing project in Dhaka and UGC content creation for clients across India, Europe, Kuwait and Saudi Arabia.
-- Current owner-described roles include digital marketing and animation/UGC work connected with a request-system brief; names and results are omitted pending publication permission and exact role confirmation.
+- Owner-reported collaborations named by the owner include Animane, Tamakia, Gambo Midas, BTTC, Tommy Cue and UTC Team. Confirmed role notes are limited to digital marketing with Midas and animation/UGC creation for Animane on a request-system brief.
 
-The site displays one exact Fiverr review supplied by the owner. It does not invent additional reviews, results, view counts, client identities, or team credentials.
+The site displays one exact Fiverr review and a text-only brand-collaboration showcase using owner-provided names. It does not invent review quotes, ratings, outcomes, subscriber counts or credentials.
