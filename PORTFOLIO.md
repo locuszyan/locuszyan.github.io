@@ -1,11 +1,19 @@
-# Keeping the portfolio current
+# Portfolio and experience notes
 
-The website has a permanent **Selected Work** area. To add a project later, add one card to `index.html` immediately after the comment `Add new portfolio cards here`.
+## Public Fiverr portfolio titles
 
-1. Open `index.html` in GitHub and select **Edit**.
-2. Copy one complete `<article class="work-card">` block from the Selected Work section.
-3. Paste it next to the existing cards and update the small category label, project title, short factual description, and public project link.
-4. If you want a different visual treatment, reuse a class already in `styles.css` (`work-visual-ad`, `work-visual-film`, or `work-visual-character`) or ask me to add a new one.
-5. Commit the change to `main`; GitHub Pages publishes the update automatically after its build finishes.
+These titles are seller-authored entries in the public Fiverr portfolio, not independent measurements of outcomes:
 
-For a new service, repeat an `<article class="service-card">` block from the Services section. Keep service claims and case-study facts accurate, and get client permission before posting confidential material.
+- **Mahamud & Yanxio** — AI-generated short drama listing. [Public listing](https://www.fiverr.com/s/GPlpD6d)
+- **LUMERA Vitamin C Serum** — AI UGC product-ad portfolio title. [Public portfolio](https://www.fiverr.com/users/lokasdesign/portfolio?roleIds=)
+- **Rainy Day Love** — anime AI short-film portfolio title. [Public portfolio](https://www.fiverr.com/users/lokasdesign/portfolio?roleIds=)
+- **Willow Creek** — Ghibli-style AI love-story portfolio title. [Public portfolio](https://www.fiverr.com/users/lokasdesign/portfolio?roleIds=)
+
+## Owner-described project experience
+
+- A 50–60 second vertical SaaS Meta-ad brief using client-supplied avatar guidelines.
+- A repeat order for two one-hour 4K calm-bedroom/rain sleep-video versions for an unnamed Saudi client.
+- A Pinterest-related visual-editing project in Dhaka and UGC content creation for clients across India, Europe, Kuwait and Saudi Arabia.
+- Current owner-described roles include digital marketing and animation/UGC work connected with a request-system brief; names and results are omitted pending publication permission and exact role confirmation.
+
+The site displays one exact Fiverr review supplied by the owner. It does not invent additional reviews, results, view counts, client identities, or team credentials.
