@@ -82,7 +82,7 @@
     button.addEventListener('click', () => ask(button.dataset.question || ''));
   });
 
-  const popCards = document.querySelectorAll('.collab-brand, .collab-detail, .review-card');
+  const popCards = document.querySelectorAll('.collab-brand, .collab-detail, .review-card, .route-project, .work-card');
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   if (popCards.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
     const popObserver = new IntersectionObserver((entries, observer) => {
