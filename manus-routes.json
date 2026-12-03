@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Locus Zyan | AI Creative Studio in Bangladesh"
+    },
+    {
+      "path": "/ai-ugc-ads/",
+      "title": "AI UGC Video Ads for Brands | Locus Zyan"
+    },
+    {
+      "path": "/ai-anime-videos/",
+      "title": "AI Anime Videos & 2D/3D Animation | Locus Zyan"
+    },
+    {
+      "path": "/ai-film-storytelling/",
+      "title": "AI Film & Storytelling | Locus Zyan"
+    },
+    {
+      "path": "/ai-video-creator-bangladesh/",
+      "title": "AI Video Creator in Bangladesh | Locus Zyan"
+    },
+    {
+      "path": "/work/",
+      "title": "Selected Work & Portfolio | Locus Zyan"
+    },
+    {
+      "path": "/about/",
+      "title": "About Locus Zyan | Creative Studio Bangladesh"
+    },
+    {
+      "path": "/team/",
+      "title": "Team & Collaboration | Locus Zyan"
+    },
+    {
+      "path": "/faq/",
+      "title": "AI Creative Services FAQ | Locus Zyan"
+    }
+  ]
+}

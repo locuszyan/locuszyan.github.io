@@ -1,4 +1,6 @@
 (() => {
+  'use strict';
+
   const menuToggle = document.querySelector('.menu-toggle');
   const primaryNav = document.querySelector('#primary-nav');
   const chatLauncher = document.querySelector('#chat-launcher');
@@ -7,82 +9,66 @@
   const chatForm = document.querySelector('#chat-form');
   const chatInput = document.querySelector('#chat-input');
   const chatMessages = document.querySelector('#chat-messages');
-  const chatSuggestions = document.querySelector('#chat-suggestions');
-  const year = document.querySelector('#year');
 
-  if (year) year.textContent = String(new Date().getFullYear());
+  const setMenuOpen = (open) => {
+    if (!menuToggle || !primaryNav) return;
+    primaryNav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
 
-  if (menuToggle && primaryNav) {
-    menuToggle.addEventListener('click', () => {
-      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      primaryNav.classList.toggle('is-open', open);
-    });
-    primaryNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        primaryNav.classList.remove('is-open');
-      });
-    });
-  }
+  menuToggle?.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  primaryNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
 
   const setChatOpen = (open) => {
-    if (!chatLauncher || !chatPanel) return;
-    chatLauncher.setAttribute('aria-expanded', String(open));
+    if (!chatPanel || !chatLauncher) return;
     chatPanel.hidden = !open;
-    if (open) window.setTimeout(() => chatInput?.focus(), 50);
+    chatLauncher.setAttribute('aria-expanded', String(open));
+    if (open) chatInput?.focus();
     else chatLauncher.focus();
   };
-  chatLauncher?.addEventListener('click', () => {
-    setChatOpen(chatLauncher.getAttribute('aria-expanded') !== 'true');
-  });
+  chatLauncher?.addEventListener('click', () => setChatOpen(chatPanel?.hidden ?? true));
   chatClose?.addEventListener('click', () => setChatOpen(false));
-
-  const addMessage = (text, role) => {
-    const bubble = document.createElement('p');
-    bubble.className = `chat-bubble ${role === 'user' ? 'chat-bubble-user' : 'chat-bubble-assistant'}`;
-    bubble.textContent = text;
-    chatMessages?.appendChild(bubble);
-    if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
-  };
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && chatPanel && !chatPanel.hidden) setChatOpen(false);
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') setMenuOpen(false);
+  });
 
   const answerFor = (question) => {
-    const text = question.toLowerCase();
-    if (/\b(price|pricing|cost|budget|quote|quotation)\b/.test(text)) {
-      return 'Every project is scoped around the brief, format and deliverables, so pricing is quoted individually. Send your idea and deadline on WhatsApp or by email for a tailored quote.';
+    const text = question.trim().toLowerCase();
+    if (/\b(service|offer|do you|what do|animation|anime|cartoon|2d|3d|ugc|product ad|edit|editing|content|social|marketing|film|story)\b/.test(text)) {
+      return 'Locus Zyan offers AI UGC and product ads, AI filmmaking, anime and 2D/3D animation, AI video editing, content creation, social media management and AI-powered digital marketing. Current listing details are on the public Fiverr profile.';
     }
-    if (/\b(ugc|ad|advert|product|saas|meta)\b/.test(text)) {
-      return 'Yes. Locus Zyan creates AI UGC-style and product ads, including concept direction, script and prompts, generated visuals, editing, captions and sound design. Share your product and target platform to get started.';
+    if (/\b(price|pricing|cost|quote|contact|email|phone|whatsapp|reach|start|inquiry|inquire)\b/.test(text)) {
+      return 'For current service details, pricing and inquiry options, open the public Locus Zyan Fiverr profile.';
     }
-    if (/\b(film|filmmak|story|cinematic|movie|script)\b/.test(text)) {
-      return 'AI filmmaking and story-led video are part of the studio’s work—from concept and script direction to cinematic scenes, editing and delivery. Send a reference or a short story idea and we can discuss the scope.';
+    if (/\b(work|portfolio|sample|project|example)\b/.test(text)) {
+      return 'The selected work page links to public Fiverr portfolio titles and describes owner-reported project experience. Portfolio listings are seller-authored.';
     }
-    if (/\b(cartoon|animation|anime|2d|3d|character)\b/.test(text)) {
-      return 'The studio works on 2D/3D cartoon concepts, AI animation and character-consistent multi-scene stories. The exact style and scene count are agreed for each project.';
+    if (/\b(review|rating|testimonial)\b/.test(text)) {
+      return 'The public Fiverr profile displays a 5.0 average across two reviews. This site shows one full review text supplied by the owner, verbatim.';
     }
-    if (/\b(social|instagram|tiktok|youtube|reel|shorts|management|content)\b/.test(text)) {
-      return 'Locus Zyan offers brand and social videos, short-form content, and AI-assisted social media management. Tell us which platforms you use and what kind of support you need.';
-    }
-    if (/\b(chatbot|chat bot|auto.?repl|automation|website|web site|site|lead)\b/.test(text)) {
-      return 'The agency also builds customer-facing AI chatbot and auto-reply experiences, plus clear, responsive websites designed to make it easier for visitors to inquire.';
-    }
-    if (/\b(language|bengali|bangla|hindi|english)\b/.test(text)) {
-      return 'The supplied portfolio lists Bengali (native), English (fluent), and Hindi for content creation.';
-    }
-    if (/\b(start|begin|brief|process|how|work with|contact|reach)\b/.test(text)) {
-      return 'To start, share your goal, audience, platform, references, deadline and approximate scope. Message Locus Zyan on WhatsApp at +880 1352 782408 or email locuszyan@gmail.com.';
-    }
-    return 'I don’t have a confirmed answer to that yet. The quickest way to get a useful reply is to message Locus Zyan on WhatsApp at +880 1352 782408 or email locuszyan@gmail.com.';
+    return 'I do not have a prepared answer for that question. Please check the public Locus Zyan Fiverr profile for current service information.';
+  };
+
+  const addBubble = (text, kind) => {
+    if (!chatMessages) return;
+    const bubble = document.createElement('p');
+    bubble.className = `chat-bubble ${kind === 'user' ? 'chat-bubble-user' : 'chat-bubble-assistant'}`;
+    bubble.textContent = text;
+    chatMessages.append(bubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
   };
 
   const ask = (question) => {
-    const clean = question.trim();
+    const clean = question.trim().slice(0, 240);
     if (!clean) return;
-    addMessage(clean, 'user');
-    if (chatSuggestions) chatSuggestions.hidden = true;
-    addMessage(answerFor(clean), 'assistant');
+    addBubble(clean, 'user');
+    addBubble(answerFor(clean), 'assistant');
   };
 
   chatForm?.addEventListener('submit', (event) => {
@@ -92,8 +78,27 @@
     chatInput.value = '';
     chatInput.focus();
   });
-
-  chatSuggestions?.querySelectorAll('button[data-question]').forEach((button) => {
+  document.querySelectorAll('#chat-suggestions [data-question]').forEach((button) => {
     button.addEventListener('click', () => ask(button.dataset.question || ''));
   });
+
+  const popCards = document.querySelectorAll('.collab-brand, .collab-detail, .review-card, .route-project, .work-card');
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (popCards.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
+    const popObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-pop-in-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -32px 0px' });
+    popCards.forEach((card, index) => {
+      card.style.setProperty('--pop-delay', `${Math.min(index * 75, 450)}ms`);
+      card.classList.add('pop-in-pending');
+      popObserver.observe(card);
+    });
+  }
+
+  const year = document.querySelector('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
 })();
