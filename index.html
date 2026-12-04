@@ -10,14 +10,14 @@
   <meta property="og:title" content="Locus Zyan — AI Creative Studio">
   <meta property="og:description" content="AI content, films and social creative from Bangladesh, available for remote projects.">
   <meta property="og:url" content="https://locuszyan.github.io/">
-  <meta property="og:image" content="https://locuszyan.github.io/assets/images/portrait.jpg">
-  <meta property="og:image:alt" content="Portrait of Locus Zyan, studio owner">
+  <meta property="og:image" content="https://locuszyan.github.io/assets/locuszyan-mark.png">
+  <meta property="og:image:alt" content="Locus Zyan mark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Locus Zyan — AI Creative Studio">
   <meta name="twitter:description" content="AI content, films and social creative from Bangladesh, available for remote projects.">
-  <meta name="twitter:image" content="https://locuszyan.github.io/assets/images/portrait.jpg">
+  <meta name="twitter:image" content="https://locuszyan.github.io/assets/locuszyan-mark.png">
   <title>Locus Zyan — AI Creative Studio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Cpath d='M17 13v38h29' fill='none' stroke='%2322d3ee' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='43' r='7' fill='%23ff4fd8'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@
     /* Header */
     .site-nav{position:fixed;z-index:50;top:15px;left:50%;display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1180px,calc(100% - 34px));min-height:64px;padding:9px 11px 9px 21px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(7,8,14,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateX(-50%);transition:background .25s,border-color .25s}
     .brand{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;font:700 .96rem var(--font-display);letter-spacing:.12em}
-    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(34,211,238,.45);border-radius:11px;color:var(--a2);font-size:.76rem;letter-spacing:-.06em;background:linear-gradient(145deg,rgba(124,92,255,.2),rgba(34,211,238,.06))}
+    .brand-logo{display:block;width:40px;height:40px;flex:0 0 auto;border-radius:9px;object-fit:contain}
     .brand-name span{color:var(--a2)}
     .nav-links{display:flex;align-items:center;gap:26px;color:#c4c7d3;font-size:.81rem;font-weight:500}
     .nav-links a{position:relative;padding:10px 0;transition:color .2s}
@@ -269,7 +269,7 @@
     @media(max-width:580px){
       .section{padding:77px 0}.section-head{display:block;margin-bottom:25px}.section-head h2{font-size:clamp(2.15rem,10vw,3.25rem)}.section-head>p{margin-top:14px;font-size:.84rem}
       .hero{min-height:670px;padding:127px 18px 77px}.hero h1{margin-top:23px;font-size:clamp(2.8rem,13vw,4.6rem)}.hero-lede{font-size:.92rem}.hero-meta{gap:11px 19px;margin-top:45px}.hero-meta span{gap:6px}.hero-meta strong{font-size:.9rem}.scroll-cue{bottom:18px}
-      .site-nav{gap:8px}.brand{font-size:.82rem;letter-spacing:.07em}.brand-mark{width:31px;height:31px}.nav-cta{display:none}
+      .site-nav{gap:8px}.brand{font-size:.82rem;letter-spacing:.07em}.brand-logo{width:34px;height:34px}.nav-cta{display:none}
       .studio-section{padding-top:25px}.studio-shell{border-radius:18px}.studio-main{padding:11px}.service-sidebar{padding:10px}.service-choice{min-width:150px;min-height:46px}.service-number{flex-basis:19px}.service-label{font-size:.7rem}.stage{aspect-ratio:4/5;border-radius:14px}.stage-info{right:15px;bottom:15px;left:15px}.stage-info p{font-size:.74rem}.stage-actions .btn{min-height:38px;font-size:.68rem}.stage-actions{gap:7px}.prompt-row{flex-wrap:wrap;padding:9px}.prompt-row input{flex-basis:100%;min-height:38px;padding:0 4px}.prompt-row .btn{min-height:38px}.chip{font-size:.66rem}
       .work-grid{grid-template-columns:1fr;gap:13px}.work-media{aspect-ratio:16/10}.marquee-track{gap:36px}.marquee-track span{font-size:1rem}
       .about-layout{grid-template-columns:1fr;gap:28px}.portrait-card{width:min(100%,390px);margin-inline:auto}.about-copy h2{font-size:clamp(2.2rem,11vw,3.2rem)}.review-card,.review-edit-card{padding:18px}.review-card blockquote{font-size:.82rem}
@@ -292,7 +292,7 @@
 
   <div class="site-shell">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark">LZ</span><span class="brand-name">LOCUS <span>ZYAN</span></span></a>
+      <a class="brand" href="#top" aria-label="Locus Zyan home"><img class="brand-logo" src="/assets/locuszyan-mark.png" width="40" height="40" alt=""><span class="brand-name">LOCUS <span>ZYAN</span></span></a>
       <div class="nav-links" id="navLinks">
         <a href="#studio">Studio</a><a href="#work">Work</a><a href="#about">About</a><a href="#brief">Brief</a>
       </div>
@@ -379,7 +379,7 @@
       </section>
     </main>
 
-    <footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">LZ</span><span class="brand-name">LOCUS <span>ZYAN</span></span></a><p>AI-assisted creative for brands and stories · Bangladesh · remote.</p><nav class="footer-links" aria-label="Footer links"><a href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr</a><a href="#studio">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#brief">Brief</a></nav></div><div class="footer-bottom"><p>© <span id="year">2026</span> Locus Zyan. All rights reserved.</p><p id="whatsappFooter" hidden><a id="whatsappLink" href="#">WhatsApp ↗</a></p><p>Ask LZ: this page does not collect or retain visitor messages.</p></div></div></footer>
+    <footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#top" aria-label="Locus Zyan home"><img class="brand-logo" src="/assets/locuszyan-mark.png" width="40" height="40" alt=""><span class="brand-name">LOCUS <span>ZYAN</span></span></a><p>AI-assisted creative for brands and stories · Bangladesh · remote.</p><nav class="footer-links" aria-label="Footer links"><a href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr</a><a href="#studio">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#brief">Brief</a></nav></div><div class="footer-bottom"><p>© <span id="year">2026</span> Locus Zyan. All rights reserved.</p><p id="whatsappFooter" hidden><a id="whatsappLink" href="#">WhatsApp ↗</a></p><p>Ask LZ: this page does not collect or retain visitor messages.</p></div></div></footer>
   </div>
 
   <script>
