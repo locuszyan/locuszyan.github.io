@@ -104,7 +104,12 @@
 
     /* Hero */
     .hero{position:relative;display:grid;min-height:790px;align-content:center;justify-items:center;padding:155px 24px 88px;text-align:center;overflow:hidden}
+    .hero-art{position:absolute;inset:0;z-index:0;background-image:url('/visuals/anime-fight-poster.jpg');background-position:68% center;background-size:cover;background-repeat:no-repeat;opacity:.82;filter:brightness(.64) saturate(.92);transform:scale(1.02);animation:heroDrift 26s ease-in-out infinite alternate;pointer-events:none}
     .hero::before{position:absolute;top:21%;left:50%;width:min(78vw,950px);height:380px;border-radius:50%;background:radial-gradient(ellipse,rgba(124,92,255,.14),rgba(34,211,238,.055) 42%,transparent 72%);filter:blur(25px);transform:translateX(-50%);content:"";pointer-events:none}
+    .hero::after{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(5,6,10,.66),rgba(5,6,10,.32) 42%,rgba(5,6,10,.88)),linear-gradient(90deg,rgba(5,6,10,.72),rgba(5,6,10,.34) 42%,rgba(5,6,10,.22) 75%,rgba(5,6,10,.55));content:"";pointer-events:none}
+    .hero.motion-paused .hero-art{animation-play-state:paused}
+    .hero .motion-toggle{position:absolute;right:24px;bottom:22px;z-index:2;min-height:35px;padding:0 12px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(4,6,12,.62);color:#d7dceb;font-size:.67rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+    @keyframes heroDrift{to{transform:scale(1.08) translate3d(-1%,.25%,0)}}
     .hero-content{position:relative;z-index:1;width:min(100%,1000px)}
     .hero .eyebrow{padding:9px 14px;border:1px solid rgba(34,211,238,.2);border-radius:999px;background:rgba(14,18,30,.62)}
     .hero h1{max-width:1000px;margin:28px auto 22px;font-size:clamp(3rem,8.3vw,7.25rem);font-weight:600;line-height:.98;letter-spacing:-.075em}
@@ -192,27 +197,37 @@
     /* About and reviews */
     .about-section{padding-top:110px}
     .about-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);align-items:center;gap:65px}
-    .portrait-card{position:relative;max-width:450px;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(145deg,rgba(124,92,255,.22),rgba(34,211,238,.05) 58%,#11121b);box-shadow:0 30px 90px -55px rgba(124,92,255,.7)}
-    .portrait-card::before{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 62%,rgba(4,5,9,.76));content:"";pointer-events:none}
-    .portrait-card img{display:block;width:100%;height:auto;aspect-ratio:1199/1312;object-fit:cover;object-position:center}
-    .portrait-card.is-missing img{visibility:hidden}
-    .portrait-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(34,211,238,.14),transparent 46%);font:700 clamp(4rem,12vw,8rem) var(--font-display);letter-spacing:-.09em;color:rgba(238,244,255,.88);opacity:0;pointer-events:none}
-    .portrait-card.is-missing .portrait-fallback{opacity:1}
-    .portrait-card figcaption{position:absolute;right:18px;bottom:15px;left:18px;z-index:2;color:#fff;font-size:.67rem;font-weight:700;letter-spacing:.15em}
+    .portrait-card{position:relative;display:flex;align-items:center;gap:18px;min-height:152px;max-width:450px;margin:0;padding:23px;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(145deg,rgba(124,92,255,.22),rgba(34,211,238,.05) 58%,#11121b);box-shadow:0 30px 90px -55px rgba(124,92,255,.7)}
+    .portrait-card::before{position:absolute;inset:0;background:radial-gradient(circle at 8% 15%,rgba(34,211,238,.14),transparent 46%);content:"";pointer-events:none}
+    .portrait-card img{position:relative;z-index:1;display:block;width:84px;height:84px;flex:0 0 84px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:#fff;object-fit:cover}
+    .portrait-card.is-missing img{display:none}
+    .portrait-details{position:relative;z-index:1;display:grid;gap:8px}
+    .portrait-card figcaption{margin:0;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em}
+    .profile-badge{display:inline-flex;width:max-content;padding:5px 8px;border:1px solid rgba(34,211,238,.28);border-radius:999px;background:rgba(34,211,238,.06);color:#a8eff7;font-size:.65rem;font-weight:700}
+    .portrait-meta{margin:0;color:var(--mute);font-size:.7rem}
     .about-copy h2{margin:14px 0 16px;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.02}
     .about-copy>p{max-width:670px;color:#c1c4d0;font-size:.95rem;line-height:1.8}
     .about-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
     .about-tags li{padding:7px 11px;border:1px solid rgba(255,255,255,.11);border-radius:999px;background:rgba(255,255,255,.025);color:#c8cbd5;font-size:.68rem;font-weight:500}
-    .review-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:14px;margin-top:35px}
-    .review-card,.review-edit-card{padding:23px;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:linear-gradient(140deg,rgba(17,19,32,.9),rgba(8,10,17,.9))}
+    .review-area{margin-top:58px}
+    .review-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:19px}
+    .review-head h3{margin:12px 0 0;font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.1}
+    .review-controls{display:flex;align-items:center;gap:8px}
+    .review-controls[hidden]{display:none}
+    .review-arrow{min-width:40px;min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:#f4f5fb;font-size:.75rem;cursor:pointer}
+    .review-arrow:hover{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.07)}
+    .review-pause{min-width:74px}
+    .review-count{min-width:56px;color:var(--mute);font-size:.7rem;text-align:center}
+    .reviews-grid{max-width:960px;margin-inline:auto}
+    .review-card{padding:clamp(21px,4vw,36px);border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(140deg,rgba(17,19,32,.94),rgba(8,10,17,.94));box-shadow:0 26px 80px -65px rgba(124,92,255,.72)}
+    .review-card[hidden]{display:none}
+    .review-card.is-current{animation:reviewRise .48s var(--ease) both}
     .review-stars{margin:0;color:#ffd477;font-size:1rem;letter-spacing:.13em}
-    .review-card blockquote{margin:13px 0 18px;color:#e5e7ee;font-size:.9rem;line-height:1.75}
+    .review-card blockquote{margin:14px 0 20px;color:#e5e7ee;font-size:.91rem;line-height:1.78}
     .review-source{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:#b6bac8;font-size:.72rem}
     .source-pill{padding:5px 9px;border:1px solid rgba(34,211,238,.25);border-radius:999px;color:#9deefa;font-size:.64rem;font-weight:700;letter-spacing:.06em}
-    .review-edit-card{border-color:rgba(255,79,216,.22);background:radial-gradient(ellipse at 100% 0,rgba(255,79,216,.1),transparent 60%),rgba(13,14,23,.86)}
-    .review-placeholder-tag{display:inline-block;padding:6px 9px;border:1px solid rgba(255,79,216,.35);border-radius:999px;color:#ffc0f0;font-size:.59rem;font-weight:800;letter-spacing:.12em}
-    .review-edit-card h3{margin:13px 0 8px;font-size:1rem}
-    .review-edit-card p{margin:0;color:var(--mute);font-size:.77rem;line-height:1.65}
+    .review-note{margin:12px 0 0;color:#949bad;font-size:.65rem}
+    @keyframes reviewRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 
     /* Contact brief */
     .brief-section{padding-top:115px;padding-bottom:110px}
@@ -264,7 +279,7 @@
       .nav-links.is-open a{padding:11px 12px;border-radius:9px}.nav-links.is-open a:hover{background:rgba(255,255,255,.06)}.nav-links.is-open a::after{display:none}
       .hero{min-height:710px;padding-top:140px}.hero h1{font-size:clamp(3rem,11vw,5.8rem)}
       .studio-shell{grid-template-columns:1fr}.studio-top{grid-column:1}.service-sidebar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:thin}.sidebar-label{display:none}.service-choice{flex:0 0 auto;width:auto;min-width:165px}.stage{aspect-ratio:4/3}
-      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:28px}.review-layout{grid-template-columns:1fr}.brief-shell{grid-template-columns:1fr;gap:24px}
+      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:28px}.review-head{align-items:flex-start}.brief-shell{grid-template-columns:1fr;gap:24px}
     }
     @media(max-width:580px){
       .section{padding:77px 0}.section-head{display:block;margin-bottom:25px}.section-head h2{font-size:clamp(2.15rem,10vw,3.25rem)}.section-head>p{margin-top:14px;font-size:.84rem}
@@ -272,7 +287,7 @@
       .site-nav{gap:8px}.brand{font-size:.82rem;letter-spacing:.07em}.brand-logo{width:34px;height:34px}.nav-cta{display:none}
       .studio-section{padding-top:25px}.studio-shell{border-radius:18px}.studio-main{padding:11px}.service-sidebar{padding:10px}.service-choice{min-width:150px;min-height:46px}.service-number{flex-basis:19px}.service-label{font-size:.7rem}.stage{aspect-ratio:4/5;border-radius:14px}.stage-info{right:15px;bottom:15px;left:15px}.stage-info p{font-size:.74rem}.stage-actions .btn{min-height:38px;font-size:.68rem}.stage-actions{gap:7px}.prompt-row{flex-wrap:wrap;padding:9px}.prompt-row input{flex-basis:100%;min-height:38px;padding:0 4px}.prompt-row .btn{min-height:38px}.chip{font-size:.66rem}
       .work-grid{grid-template-columns:1fr;gap:13px}.work-media{aspect-ratio:16/10}.marquee-track{gap:36px}.marquee-track span{font-size:1rem}
-      .about-layout{grid-template-columns:1fr;gap:28px}.portrait-card{width:min(100%,390px);margin-inline:auto}.about-copy h2{font-size:clamp(2.2rem,11vw,3.2rem)}.review-card,.review-edit-card{padding:18px}.review-card blockquote{font-size:.82rem}
+      .about-layout{grid-template-columns:1fr;gap:28px}.portrait-card{width:min(100%,420px);margin-inline:auto}.about-copy h2{font-size:clamp(2.2rem,11vw,3.2rem)}.review-card{padding:19px}.review-card blockquote{font-size:.84rem}.review-head{display:grid;align-items:start;gap:16px}.hero-art{background-position:70% center}.hero .motion-toggle{right:14px;bottom:14px}
       .brief-shell{padding:20px 16px;border-radius:19px}.brief-form{grid-template-columns:1fr;gap:12px}.field.full,.form-status,.privacy-microcopy{grid-column:auto}.form-actions{align-items:stretch;flex-direction:column}.form-actions .btn{width:100%}
       .footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{gap:12px}.footer-bottom{gap:8px}
     }
@@ -280,7 +295,7 @@
     @media(max-width:860px){.orb-blur,.glass,.studio-shell,.brief-shell,.portrait-card{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}}
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-      .reveal,.js-ready .reveal{opacity:1!important;transform:none!important}.hero h1 .w span{transform:none!important}
+      .reveal,.js-ready .reveal{opacity:1!important;transform:none!important}.hero h1 .w span{transform:none!important}.hero-art{animation:none!important;transform:none!important}.review-card.is-current{animation:none!important}
     }
   </style>
 </head>
@@ -302,6 +317,7 @@
 
     <main id="main">
       <header class="hero" id="top">
+        <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-content">
           <span class="eyebrow">AI CREATIVE STUDIO · BANGLADESH · REMOTE</span>
           <h1 id="heroTitle">AI content that makes people stop scrolling.</h1>
@@ -310,6 +326,7 @@
           <div class="hero-actions"><a class="btn btn-primary magnetic" href="#studio">Explore the studio <span class="btn-arrow" aria-hidden="true">↓</span></a><a class="btn magnetic" href="https://www.fiverr.com/users/lokasdesign/portfolio?roleIds=" target="_blank" rel="noopener noreferrer">Fiverr portfolio <span class="btn-arrow" aria-hidden="true">↗</span></a></div>
           <div class="hero-meta" aria-label="Studio information"><span><strong>Bangladesh</strong> studio base</span><span><strong>Remote</strong> project availability</span><span><strong>Fiverr</strong> public profile</span></div>
         </div>
+          <button class="motion-toggle" id="heroMotionToggle" type="button" aria-pressed="false" hidden>Pause background motion</button>
           <a class="scroll-cue" href="#studio" aria-label="Scroll to explore">SCROLL TO EXPLORE<i aria-hidden="true"></i></a>
       </header>
 
@@ -352,12 +369,38 @@
 
       <section class="section about-section" id="about" aria-labelledby="aboutHeading">
         <div class="wrap about-layout">
-          <figure class="portrait-card reveal"><img src="/assets/images/portrait.jpg" alt="Portrait of Locus Zyan, studio owner" width="1199" height="1312" loading="lazy"><span class="portrait-fallback" aria-hidden="true">LZ</span><figcaption>LOCUS ZYAN · STUDIO OWNER</figcaption></figure>
+          <figure class="portrait-card reveal"><img src="/visuals/locus-profile-avatar.webp" alt="Locus Zyan profile portrait" width="84" height="84" loading="lazy"><figcaption class="portrait-details"><strong>LOCUS ZYAN · STUDIO OWNER</strong><span class="profile-badge">Fiverr Pro freelancer</span><span class="portrait-meta">Bangladesh · Remote</span></figcaption></figure>
           <div class="about-copy reveal"><p class="eyebrow">ABOUT THE STUDIO</p><h2 id="aboutHeading">The studio behind <span class="grad">LZ.</span></h2><p>Locus Zyan is based in Bangladesh and works remotely. Experience includes visual editing for a Pinterest-related project in Dhaka and UGC content creation for clients across India, Europe, Kuwait and Saudi Arabia.</p><p>Services include AI UGC and product ads, AI filmmaking, anime and 2D/3D animation, AI video editing, content creation, social media management and AI-powered digital marketing.</p><ul class="about-tags" aria-label="Studio focus areas"><li>AI video &amp; storytelling</li><li>Animation &amp; editing</li><li>Content &amp; social media</li><li>Remote · Bangladesh</li></ul></div>
         </div>
-        <div class="wrap review-layout" aria-label="Client feedback">
-          <article class="review-card reveal"><p class="review-stars" aria-label="5 out of 5 stars">★★★★★ <span class="visually-hidden">5 out of 5</span></p><blockquote>Working with Lucas was the best especially after working with him I explained what kind anime video I need not only that is so professional and working so hard for my video and so kind so of course I will be happy to work with him again thank you so much you work I wonderful💖🎃👻</blockquote><div class="review-source"><span>Fiverr client · review text shown verbatim</span><a class="source-pill" href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr source ↗</a></div></article>
-          <aside class="review-edit-card reveal" aria-label="Clearly marked review placeholder for future editing"><span class="review-placeholder-tag">PLACEHOLDER · REPLACE BEFORE PUBLISHING</span><h3>Future review card</h3><p>Add a real client review here only after you have the exact wording, correct attribution and permission to publish. No testimonial is claimed in this placeholder.</p></aside>
+        <div class="wrap review-area reveal" id="client-feedback" aria-labelledby="reviewsHeading">
+          <div class="review-head">
+            <div><p class="eyebrow">CLIENT REVIEWS · FIVERR</p><h3 id="reviewsHeading">Feedback from real projects</h3></div>
+            <div class="review-controls" id="reviewControls" role="group" aria-label="Review carousel controls" hidden>
+              <button class="review-arrow review-pause" id="reviewPause" type="button" aria-pressed="false" aria-label="Pause automatic review rotation">Pause</button>
+              <button class="review-arrow" id="reviewPrev" type="button" aria-label="Previous review">←</button>
+              <span class="review-count" id="reviewCount">1 / 3</span>
+              <button class="review-arrow" id="reviewNext" type="button" aria-label="Next review">→</button>
+            </div>
+          </div>
+          <div class="reviews-grid" id="reviewsGrid">
+            <article class="review-card">
+              <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote>Working with Locus Zyan on this five-minute anime adaptation of Sennin has been a genuinely wonderful experience. Locus brought real artistry, sensitivity to the story, and a strong eye for visual continuity—seamlessly bridging new hand-crafted animation with my existing opening and closing footage. Communication was thoughtful, kind, collaborative, and reliable throughout, making it feel like a true creative partnership rather than a simple transaction. I would gladly recommend Locus Zyan to anyone looking for an animator who cares deeply about both craft and storytelling, and I look forward to working together again, as it is a pleasure working with such a kind partner.</blockquote>
+              <div class="review-source"><span>United States · 13 hours ago</span><a class="source-pill" href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr profile ↗</a></div>
+            </article>
+            <article class="review-card">
+              <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote>Working with Lucas was the best especially after working with him I explained what kind anime video I need not only that is so professional and working so hard for my video and so kind so of course I will be happy to work with him again thank you so much you work I wonderful💖🎃👻</blockquote>
+              <div class="review-source"><span>Saudi Arabia · 1 month ago</span><a class="source-pill" href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr profile ↗</a></div>
+            </article>
+            <article class="review-card">
+              <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+              <blockquote>Locus delivered a promising initial cinematic test and responded constructively to feedback. Communication and cooperation were good. Some visual consistency and technical details required improvement. Based on this test, we have decided to proceed with a larger project.</blockquote>
+              <div class="review-source"><span>Sweden · 3 days ago</span><a class="source-pill" href="https://www.fiverr.com/lokasdesign" target="_blank" rel="noopener noreferrer">Fiverr profile ↗</a></div>
+            </article>
+          </div>
+          <span class="visually-hidden" id="reviewAnnounce" aria-live="polite" aria-atomic="true"></span>
+          <p class="review-note">Review wording is shown as shared; reviewer usernames are omitted.</p>
         </div>
       </section>
 
@@ -584,6 +627,10 @@
       document.getElementById('copyBrief').addEventListener('click',copyBrief);
       const portraitImage=document.querySelector('.portrait-card img');
       if(portraitImage){const showPortraitFallback=()=>portraitImage.closest('.portrait-card').classList.add('is-missing');portraitImage.addEventListener('error',showPortraitFallback,{once:true});if(portraitImage.complete&&portraitImage.naturalWidth===0)showPortraitFallback()}
+      const heroNode=document.querySelector('.hero');const motionToggle=document.getElementById('heroMotionToggle');let motionPaused=false;
+      if(heroNode&&motionToggle){motionToggle.hidden=reduced();if(reduced())heroNode.classList.add('motion-paused');motionToggle.addEventListener('click',()=>{motionPaused=!motionPaused;heroNode.classList.toggle('motion-paused',motionPaused);motionToggle.setAttribute('aria-pressed',String(motionPaused));motionToggle.textContent=motionPaused?'Resume background motion':'Pause background motion';if(motionPaused)stopAmbient();else if(!reduced())startAmbient()});reduceQuery.addEventListener('change',()=>{if(reduced()){heroNode.classList.add('motion-paused');motionToggle.hidden=true;stopAmbient()}else{motionToggle.hidden=false;if(!motionPaused){heroNode.classList.remove('motion-paused');startAmbient()}}})}
+      const reviewGrid=document.getElementById('reviewsGrid');const reviewCards=reviewGrid?[...reviewGrid.querySelectorAll('.review-card')]:[];const reviewControls=document.getElementById('reviewControls');
+      if(reviewGrid&&reviewCards.length>1&&reviewControls){let reviewIndex=0,reviewTimer=0,reviewManuallyPaused=false,pointerInside=false;const reviewCount=document.getElementById('reviewCount');const reviewAnnounce=document.getElementById('reviewAnnounce');const pauseReview=document.getElementById('reviewPause');const stopReviewTimer=()=>{if(reviewTimer){clearInterval(reviewTimer);reviewTimer=0}};const showReview=index=>{reviewIndex=(index+reviewCards.length)%reviewCards.length;reviewCards.forEach((card,i)=>{const current=i===reviewIndex;card.hidden=!current;card.classList.toggle('is-current',current)});reviewCount.textContent=`${reviewIndex+1} / ${reviewCards.length}`;reviewAnnounce.textContent=`Review ${reviewIndex+1} of ${reviewCards.length}`};const startReviewTimer=()=>{stopReviewTimer();if(!reduced()&&!reviewManuallyPaused&&!pointerInside&&!reviewGrid.contains(document.activeElement)&&!document.hidden)reviewTimer=setInterval(()=>showReview(reviewIndex+1),9500)};const enableReviews=()=>{reviewGrid.classList.add('reviews-active');reviewControls.hidden=false;showReview(reviewIndex);startReviewTimer()};const showAllReviews=()=>{stopReviewTimer();reviewGrid.classList.remove('reviews-active');reviewControls.hidden=true;reviewCards.forEach(card=>{card.hidden=false;card.classList.remove('is-current')})};if(!reduced())enableReviews();document.getElementById('reviewPrev').addEventListener('click',()=>{showReview(reviewIndex-1);startReviewTimer()});document.getElementById('reviewNext').addEventListener('click',()=>{showReview(reviewIndex+1);startReviewTimer()});pauseReview.addEventListener('click',()=>{reviewManuallyPaused=!reviewManuallyPaused;pauseReview.setAttribute('aria-pressed',String(reviewManuallyPaused));pauseReview.setAttribute('aria-label',reviewManuallyPaused?'Resume automatic review rotation':'Pause automatic review rotation');pauseReview.textContent=reviewManuallyPaused?'Play':'Pause';if(reviewManuallyPaused)stopReviewTimer();else startReviewTimer()});reviewGrid.addEventListener('pointerenter',()=>{pointerInside=true;stopReviewTimer()});reviewGrid.addEventListener('pointerleave',()=>{pointerInside=false;startReviewTimer()});reviewGrid.addEventListener('focusin',stopReviewTimer);reviewGrid.addEventListener('focusout',event=>{if(!reviewGrid.contains(event.relatedTarget))startReviewTimer()});document.addEventListener('visibilitychange',()=>document.hidden?stopReviewTimer():startReviewTimer());reduceQuery.addEventListener('change',()=>reduced()?showAllReviews():enableReviews())}
 
       /* Reveal content as it enters view; the page remains fully visible without JavaScript. */
       root.classList.add('js-ready');
